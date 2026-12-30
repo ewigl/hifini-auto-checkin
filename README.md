@@ -8,37 +8,34 @@
 
 1. Fork 此仓库。
 2. 在 fork 后的仓库中启用 Actions。
-3. 配置仓库变量。
+3. 获取 HIFITI 网站的 Cookie:
 
-详细文档: https://ewigl.github.io/projects/github-actions-tasks/
+   登陆 hifiti.com 后，打开浏览器控制台，在网络监控界面获取 Cookie，确保 Cookie 包含 bbs_token 与 bbs_sid 两个字段。
 
-### 仓库变量
+   ![获取 Cookie](https://raw.githubusercontent.com/ewigl/hifini-auto-checkin/main/imgs/001.png)
 
-- **ACCOUNTS**：账户信息。推荐使用 JSON 编辑工具编辑以避免格式出错。
+   注意：使用网站右上角的“退出”按钮退出登录会使 Cookie 失效。
 
-  配置示例:
+4. 按如下格式配置仓库变量（Actions secrets and variables）。
+   - **ACCOUNTS**：账户信息。推荐使用 JSON 编辑工具编辑以避免格式出错。
 
-  ```json
-  [
-    {
-      "name": "这里填写账户备注",
-      "cookie": "这里填写 Cookie"
-    },
-    {
-      "name": "这里填写账户备注,只有一个账号可以删除这一条{}记录",
-      "cookie": "这里填写 Cookie，有两个以上账号自行在下方添加新的{}记录。"
-    }
-  ]
-  ```
+     配置示例:
 
-  获取 Cookie:
+     ```json
+     [
+       {
+         "name": "这里填写账户备注",
+         "cookie": "这里填写 Cookie"
+       },
+       {
+         "name": "这里填写账户备注,只有一个账号可以删除这一条{}记录",
+         "cookie": "这里填写 Cookie，有两个以上账号自行在下方添加新的{}记录。"
+       }
+     ]
+     ```
 
-  登陆 hifiti.com 后，打开浏览器控制台，在网络监控界面获取 Cookie，确保 Cookie 包含 bbs_token 与 bbs_sid 两个字段。使用网站右上角的“退出”按钮退出登录会使 Cookie 失效。
-
-  ![获取 Cookie](https://raw.githubusercontent.com/ewigl/hifini-auto-checkin/main/imgs/001.png)
-
-- **TELEGRAM_TOKEN**: （可选）Telegram 通知的 Bot Token。
-- **TELEGRAM_TO**: （可选）Telegram 通知的 Chat ID。
+   - **TELEGRAM_TOKEN**: （可选）Telegram 通知的 Bot Token。
+   - **TELEGRAM_TO**: （可选）Telegram 通知的 Chat ID。
 
 ### 注意事项
 
