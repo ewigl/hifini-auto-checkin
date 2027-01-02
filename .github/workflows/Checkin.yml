@@ -3,8 +3,9 @@ name: HIFITI-Auto-Checkin
 on:
   workflow_dispatch:
   schedule:
-    # UTC
-    - cron: "40 23 * * *"
+    # 每天 07:21
+    - cron: "21 7 * * *"
+      timezone: "Asia/Shanghai"
 
 jobs:
   checkin:
